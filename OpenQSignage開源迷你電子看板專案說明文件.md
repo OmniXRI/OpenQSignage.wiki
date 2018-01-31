@@ -125,3 +125,17 @@ E. USB轉UART轉換板
 完成三組圖框影像及橫幅文字設定後就可準備下載工作了。  
 
 一般來說在電腦上的彩色影像是全彩(紅、綠、藍各以8bit表示，俗稱RGB888)，但這裡我們利用OpenCV讀取影像檔案時，它會變成BGR888(24bit)，紅綠通道會相反，而LCD顯示時因為只用了16bit，所以需降低色彩數變成RGB565，明顯可看出色彩數量及表示方式有很大差異。因此影像要下載到Arduino前必須進行格式轉換，不然無法正確顯示在LCD上。詳細作法可參見ColorBGR8882RGB565函式。
+
+![](https://github.com/OmniXRI/OpenQSignage/blob/master/Figures/OpenQSignage_Fig08_Frame.jpg)
+
+圖八、載入圖框影像、設定排程、編輯橫幅文字及設定顯示模式
+
+要下載資料前，首先按下Arduino Pro Mini的重置鍵，讓系統回到等待下載模式。接著用USB轉UART轉接板連接Arduino Pro Mini和PC端。接下來就如圖九所示，按下【檢查】鍵確認USB轉UART轉接板是否已啟動，若正常工作時，會出現埠名(COM)及描述，此時【開啟通訊埠】鍵也會被致能，按下後就會開啟通訊埠準備輸出資料到Arduino Pro Mini。此時若想試一下是否通訊正常，可按【LED On】和【LED Off】來點亮及熄滅板子上的LED。再來按下【下載】鍵，等個約五十秒就可下載完所有資料。
+
+目前傳輸時間看起來有點久，主要是因為通訊埠(COM)通訊鮑率設定只有57,600bps。因為不知那個地方產生干擾，導致設為115,200bps時會接收到亂碼，希望後續找到問題並解決後，下載速度就可大幅提升。若要再更快那可能就換掉Arduino，改用具有USB大量傳輸(Bluk)能力MCU才能徹底改善。
+
+![](https://github.com/OmniXRI/OpenQSignage/blob/master/Figures/OpenQSignage_Fig09_download.jpg)
+
+圖九、通訊埠檢查、開啟及排程、圖像下載
+
+完整PC程式碼及註解請參考 https://github.com/OmniXRI/OpenQSignage/tree/master/OpenQSignageConverter_QT
